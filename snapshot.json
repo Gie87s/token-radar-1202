@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-12-02",
+  "source": "test",
+  "floor_usd": 1000000,
+  "protocols": [
+    {
+      "slug": "proto-1",
+      "name": "Protocol 1",
+      "category": "DeFi",
+      "chains": ["Ethereum"],
+      "tvl_usd": 100000,
+      "change_7d": 5.0,
+      "mcap_usd": null,
+      "listed_at": "2026-01-01",
+      "gecko_id": null,
+      "symbol": null
+    },
+    {
+      "slug": "proto-2",
+      "name": "Protocol 2",
+      "category": "DeFi",
+      "chains": ["Ethereum"],
+      "tvl_usd": 200000,
+      "change_7d": 10.0,
+      "mcap_usd": null,
+      "listed_at": "2026-06-01",
+      "gecko_id": null,
+      "symbol": null
+    },
+    {
+      "slug": "live-1",
+      "name": "Live Protocol 1",
+      "category": "DeFi",
+      "chains": ["Ethereum"],
+      "tvl_usd": 1000000,
+      "change_7d": 5.0,
+      "mcap_usd": 5000000,
+      "listed_at": "2025-01-01",
+      "gecko_id": "live-1-gecko",
+      "symbol": "L1"
+    }
+  ],
+  "watchlist": ["proto-1"]
+}

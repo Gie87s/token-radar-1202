@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token launches ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">◤</span>
+    <div>
+      <h1>Token&nbsp;Radar</h1>
+      <p class="tag">Pre-token protocols ranked by <strong>implied value</strong> — priced against the market's own mcap/TVL benchmarks.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+<nav id="tabs">
+  <button class="tab active" data-tab="board">Board <span id="tabBoardCount" class="pill"></span></button>
+  <button class="tab" data-tab="live">Live tokens <span id="tabLiveCount" class="pill"></span></button>
+  <button class="tab" data-tab="bench">Benchmarks <span id="tabBenchCount" class="pill"></span></button>
+</nav>
+<main>
+  <section id="view-board" class="view">
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search name, slug, chain…" autocomplete="off">
+      <select id="fCategory"><option value="">All categories</option></select>
+      <select id="fChain"><option value="">All chains</option></select>
+      <label class="toggle"><input type="checkbox" id="fWatch"> Watchlist only</label>
+      <span id="count" class="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th data-k="rank" class="num">#</th>
+          <th data-k="name">Protocol</th>
+          <th data-k="category">Category</th>
+          <th data-k="tvl_usd" class="num">TVL</th>
+          <th data-k="change_7d" class="num">7d</th>
+          <th data-k="age_days" class="num">Age</th>
+          <th data-k="implied_value_usd" class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+    <div id="detail" class="detail hidden"></div>
+  </section>
+  <section id="view-live" class="view hidden">
+    <p class="hint">The market's own numbers for protocols that already have a token — these are what the model benchmarks against, never ranked entries.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap/TVL</th><th class="num">7d</th></tr></thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="view-bench" class="view hidden">
+    <p class="hint">Each category's benchmark is the median mcap/TVL of its live tokens (minimum sample <span id="minSample"></span>). Categories without a big-enough sample fall back to the global median; with no live data at all, to the model default.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Category</th><th class="num">Mcap/TVL benchmark</th><th class="num">Live sample</th><th>Bar</th></tr></thead>
+        <tbody id="benchBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <p class="formula" id="formula"></p>
+  <p id="footmeta" class="footmeta"></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
